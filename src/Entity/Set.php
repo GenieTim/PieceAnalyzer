@@ -380,7 +380,7 @@ class Set extends Item
             return $asc ? $cmp : -$cmp;
         });
 
-        return array_values($prices);
+        return $prices;
     }
 
     /**

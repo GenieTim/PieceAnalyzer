@@ -16,6 +16,9 @@ use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
+/**
+ * @extends AbstractType<\App\Entity\User>
+ */
 class RegistrationFormType extends AbstractType
 {
     #[\Override]
@@ -30,10 +33,7 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'e.g. MasterBuilder (optional)',
                 ],
                 'constraints' => [
-                    new Length([
-                        'max' => 50,
-                        'maxMessage' => 'Username cannot be longer than {{ limit }} characters',
-                    ]),
+                    new Length(max: 50, maxMessage: 'Username cannot be longer than {{ limit }} characters'),
                 ],
             ])
             ->add('email', EmailType::class, [
@@ -43,16 +43,9 @@ class RegistrationFormType extends AbstractType
                     'placeholder' => 'you@example.com',
                 ],
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Please enter an email address',
-                    ]),
-                    new Email([
-                        'message' => 'Please enter a valid email address',
-                    ]),
-                    new Length([
-                        'max' => 180,
-                        'maxMessage' => 'Email cannot be longer than {{ limit }} characters',
-                    ]),
+                    new NotBlank(message: 'Please enter an email address'),
+                    new Email(message: 'Please enter a valid email address'),
+                    new Length(max: 180, maxMessage: 'Email cannot be longer than {{ limit }} characters'),
                 ],
             ])
             ->add('plainPassword', RepeatedType::class, [
@@ -74,14 +67,8 @@ class RegistrationFormType extends AbstractType
                 'invalid_message' => 'auth.password_match_error',
                 'mapped' => false,
                 'constraints' => [
-                    new NotBlank([
-                        'message' => 'Please enter a password',
-                    ]),
-                    new Length([
-                        'min' => 8,
-                        'minMessage' => 'Your password must be at least {{ limit }} characters',
-                        'max' => 4096,
-                    ]),
+                    new NotBlank(message: 'Please enter a password'),
+                    new Length(min: 8, max: 4096, minMessage: 'Your password must be at least {{ limit }} characters'),
                 ],
             ])
             ->add('preferredCurrency', ChoiceType::class, [

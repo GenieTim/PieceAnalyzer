@@ -11,7 +11,7 @@ use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
-class AppExtension extends AbstractExtension
+class AppExtension
 {
     public function __construct(
         private readonly UserPreferencesService $preferencesService,
@@ -19,33 +19,14 @@ class AppExtension extends AbstractExtension
     ) {
     }
 
-    #[\Override]
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('user_currency', $this->getUserCurrency(...)),
-            new TwigFunction('currency_symbol', $this->getCurrencySymbol(...)),
-            new TwigFunction('minor_unit', $this->getMinorUnit(...)),
-            new TwigFunction('convert_price', $this->convertPrice(...)),
-            new TwigFunction('supported_currencies', $this->getSupportedCurrencies(...)),
-        ];
-    }
-
-    #[\Override]
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('convert_currency', $this->convertPrice(...)),
-            new TwigFilter('currency_symbol', $this->getCurrencySymbol(...)),
-            new TwigFilter('minor_unit', $this->getMinorUnit(...)),
-        ];
-    }
-
+    #[\Twig\Attribute\AsTwigFunction(name: 'user_currency')]
     public function getUserCurrency(): string
     {
         return $this->preferencesService->getCurrency();
     }
 
+    #[\Twig\Attribute\AsTwigFilter(name: 'currency_symbol')]
+    #[\Twig\Attribute\AsTwigFunction(name: 'currency_symbol')]
     public function getCurrencySymbol(?string $currency = null): string
     {
         $curr = $currency !== null && $currency !== '' ? strtoupper(trim($currency)) : $this->getUserCurrency();
@@ -54,6 +35,8 @@ class AppExtension extends AbstractExtension
         return $case?->symbol() ?? ($curr . ' ');
     }
 
+    #[\Twig\Attribute\AsTwigFilter(name: 'minor_unit')]
+    #[\Twig\Attribute\AsTwigFunction(name: 'minor_unit')]
     public function getMinorUnit(?string $currency = null): string
     {
         $curr = $currency !== null && $currency !== '' ? strtoupper(trim($currency)) : $this->getUserCurrency();
@@ -65,11 +48,14 @@ class AppExtension extends AbstractExtension
     /**
      * @return Currency[]
      */
+    #[\Twig\Attribute\AsTwigFunction(name: 'supported_currencies')]
     public function getSupportedCurrencies(): array
     {
         return Currency::cases();
     }
 
+    #[\Twig\Attribute\AsTwigFilter(name: 'convert_currency')]
+    #[\Twig\Attribute\AsTwigFunction(name: 'convert_price')]
     public function convertPrice(?float $amount, ?string $fromCurrency = null, ?string $toCurrency = null): ?float
     {
         if ($amount === null || $amount <= 0.0) {

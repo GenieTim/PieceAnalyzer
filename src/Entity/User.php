@@ -21,7 +21,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(type: Types::STRING, length: 180, unique: true)]
-    private string $email = '';
+    private string $email;
 
     #[ORM\Column(type: Types::STRING, length: 50, nullable: true)]
     private ?string $username = null;
@@ -36,7 +36,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private array $roles = ['ROLE_USER'];
 
     #[ORM\Column(name: 'api_token', type: Types::STRING, length: 64, unique: true)]
-    private string $apiToken = '';
+    private string $apiToken;
 
     #[ORM\Column(name: 'api_token_expires_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $apiTokenExpiresAt = null;
@@ -315,8 +315,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->isVerifiedContributor || in_array('ROLE_ADMIN', $this->getRoles(), true);
     }
 
-    #[\Override]
-    public function eraseCredentials(): void
+    public function serialize(): void
     {
         // If sensitive data is temporarily stored on the entity, clear it here
     }

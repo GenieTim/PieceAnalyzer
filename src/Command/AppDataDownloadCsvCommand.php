@@ -65,7 +65,7 @@ class AppDataDownloadCsvCommand extends Command
         $results = $this->downloader->downloadAll(
             $force,
             function (string $file, string $status, int $current, int $total) use ($io): void {
-                if ($status === 'done' || $status === 'failed' || $status === 'skipped') {
+                if (in_array($status, ['done', 'failed', 'skipped'], true)) {
                     $io->progressAdvance();
                 }
             }

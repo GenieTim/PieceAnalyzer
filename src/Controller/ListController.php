@@ -52,7 +52,7 @@ class ListController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $data = (array) $form->getData();
             foreach ($data as $k => $v) {
-                if ($v !== null && $v !== '' && $v !== 0 && $v !== '0') {
+                if (!in_array($v, [null, '', 0, '0'], true)) {
                     $criteria[$k] = $v;
                 }
             }
@@ -63,7 +63,7 @@ class ListController extends AbstractController
         foreach ($queryFields as $qf) {
             if ($request->query->has($qf) && !isset($criteria[$qf])) {
                 $val = $request->query->get($qf);
-                if ($val !== null && $val !== '' && $val !== '0') {
+                if (!in_array($val, [null, '', '0'], true)) {
                     $criteria[$qf] = is_numeric($val) ? (int) $val : $val;
                 }
             }

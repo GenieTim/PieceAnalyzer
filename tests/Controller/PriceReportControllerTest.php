@@ -297,7 +297,7 @@ class PriceReportControllerTest extends WebTestCase
 
         $user = new User($email, 'pass');
         $user->setApiToken($token);
-        $user->setApiTokenExpiresAt((new \DateTimeImmutable())->modify('-1 day'));
+        $user->setApiTokenExpiresAt(new \DateTimeImmutable()->modify('-1 day'));
         $this->em->persist($user);
         $this->em->flush();
 

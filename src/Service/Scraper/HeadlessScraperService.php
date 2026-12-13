@@ -29,7 +29,7 @@ class HeadlessScraperService
         private readonly ?HttpClientInterface $httpClient = null,
         private readonly ?ProviderResilienceManagerInterface $resilienceManager = null,
         private readonly LoggerInterface $logger = new NullLogger(),
-        #[Autowire('%kernel.project_dir%')]
+        #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir = '',
         #[Autowire(env: 'SCRAPER_SERVICE_URL')]
         private readonly ?string $scraperServiceUrl = null
@@ -221,7 +221,7 @@ class HeadlessScraperService
 
             if ($existing instanceof SetPrice) {
                 // If existing price is recent (less than 24h old), refresh timestamp and skip creating duplicate row
-                $oneDayAgo = (new \DateTimeImmutable())->modify('-24 hours');
+                $oneDayAgo = new \DateTimeImmutable()->modify('-24 hours');
                 if ($existing->getRecordedAt() > $oneDayAgo) {
                     $skipped++;
                     continue;
@@ -316,7 +316,9 @@ class HeadlessScraperService
 
         /** @var array<string, mixed> $data */
         $data = $response->toArray();
-        return (array) ($data['items'] ?? $data);
+        /** @var list<array{setNo: string, amountCents: int, price: float, currency: string, retailer: string, provider: string, url: string, title?: string, condition?: string, rawText?: string}> $items */
+        $items = array_values((array) ($data['items'] ?? $data));
+        return $items;
     }
 
     /**

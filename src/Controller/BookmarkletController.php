@@ -89,7 +89,7 @@ class BookmarkletController extends AbstractController
         Request $request,
         \App\Repository\SetRepository $setRepo,
         EntityManagerInterface $em,
-        \Symfony\Component\RateLimiter\RateLimiterFactory $priceReportLimiter
+        \Symfony\Component\RateLimiter\RateLimiterFactoryInterface $priceReportLimiter
     ): Response {
         // 1. Extract items payload early so token inside JSON payload is also accessible
         $rawPayload = (string) ($request->request->get('payload') ?? $request->query->get('data') ?? '');
@@ -174,14 +174,15 @@ class BookmarkletController extends AbstractController
             ], new Response('', Response::HTTP_TOO_MANY_REQUESTS));
         }
 
-        if ($data === [] && $request->get('setNo')) {
+        $getParam = static fn (string $key): mixed => $request->request->get($key) ?? $request->query->get($key);
+        if ($data === [] && $getParam('setNo')) {
             $data = [
-                'setNo' => $request->get('setNo'),
-                'amountCents' => $request->get('amountCents'),
-                'price' => $request->get('price'),
-                'currency' => $request->get('currency'),
-                'retailer' => $request->get('retailer'),
-                'url' => $request->get('url'),
+                'setNo' => $getParam('setNo'),
+                'amountCents' => $getParam('amountCents'),
+                'price' => $getParam('price'),
+                'currency' => $getParam('currency'),
+                'retailer' => $getParam('retailer'),
+                'url' => $getParam('url'),
             ];
         }
 

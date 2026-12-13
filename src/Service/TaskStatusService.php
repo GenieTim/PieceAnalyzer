@@ -83,7 +83,7 @@ class TaskStatusService
 
         $currentData = $this->getStatus() ?? [];
         $currentData['status'] = 'running';
-        $currentData['updated_at'] = (new DateTimeImmutable())->format(DateTimeInterface::ATOM);
+        $currentData['updated_at'] = new DateTimeImmutable()->format(DateTimeInterface::ATOM);
         $currentData['elapsed_seconds'] = $elapsed;
         $currentData['memory_peak_bytes'] = memory_get_peak_usage(true);
         $currentData['step'] = $step;
@@ -125,7 +125,7 @@ class TaskStatusService
 
         $data = $this->getStatus() ?? [];
         $data['status'] = $success ? 'completed' : 'failed';
-        $data['finished_at'] = (new DateTimeImmutable())->format(DateTimeInterface::ATOM);
+        $data['finished_at'] = new DateTimeImmutable()->format(DateTimeInterface::ATOM);
         $data['duration_seconds'] = $elapsed;
         $data['memory_peak_bytes'] = memory_get_peak_usage(true);
         $data['memory_peak_mb'] = round(memory_get_peak_usage(true) / 1024 / 1024, 2);
@@ -146,7 +146,7 @@ class TaskStatusService
 
         $data = $this->getStatus() ?? [];
         $data['status'] = 'failed';
-        $data['failed_at'] = (new DateTimeImmutable())->format(DateTimeInterface::ATOM);
+        $data['failed_at'] = new DateTimeImmutable()->format(DateTimeInterface::ATOM);
         $data['duration_seconds'] = $elapsed;
         $data['memory_peak_bytes'] = memory_get_peak_usage(true);
         $data['memory_peak_mb'] = round(memory_get_peak_usage(true) / 1024 / 1024, 2);

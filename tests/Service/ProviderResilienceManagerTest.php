@@ -102,7 +102,7 @@ class ProviderResilienceManagerTest extends TestCase
         $this->assertSame(3000, $this->manager->getAdaptiveDelayMs('Brickset'));
 
         // Another 429 without Retry-After -> 3000 * 2 = 6000ms
-        $this->manager->recordRateLimited('Brickset', null);
+        $this->manager->recordRateLimited('Brickset');
         $this->assertSame(6000, $this->manager->getAdaptiveDelayMs('Brickset'));
 
         // 3 consecutive successes trigger additive decrease: 6000 - 100 = 5900ms

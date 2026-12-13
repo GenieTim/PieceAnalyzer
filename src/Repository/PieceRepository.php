@@ -33,7 +33,7 @@ class PieceRepository extends ServiceEntityRepository
             ->getQuery()
             ->getScalarResult();
 
-        return array_values(array_map('current', $result));
+        return array_values(array_map(current(...), $result));
     }
 
     /**

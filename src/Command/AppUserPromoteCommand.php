@@ -52,7 +52,7 @@ class AppUserPromoteCommand extends Command
         if ($input->getOption('admin')) {
             if (!in_array('ROLE_ADMIN', $roles, true)) {
                 $roles[] = 'ROLE_ADMIN';
-                $user->setRoles($roles);
+                $user->setRoles(array_values($roles));
                 $changes[] = 'Granted ROLE_ADMIN';
             }
         } elseif ($input->getOption('unadmin')) {

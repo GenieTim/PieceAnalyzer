@@ -566,7 +566,7 @@ class BricksetPriceLoaderService implements PriceLoaderServiceInterface
                         ];
                     }
                 }
-                if (isset($blMatch[2]) && ($blMatch[2] !== '' && $blMatch[2] !== '0')) {
+                if (isset($blMatch[2]) && $blMatch[2] !== '0') {
                     $parsed = $this->parseCurrencyAndAmount($blMatch[2]);
                     if ($parsed !== null) {
                         $detailed[] = [

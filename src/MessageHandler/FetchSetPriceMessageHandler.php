@@ -77,7 +77,7 @@ class FetchSetPriceMessageHandler
                     }
                 }
                 if ($detailedPrices !== []) {
-                    $oneDayAgo = (new \DateTimeImmutable())->modify('-24 hours');
+                    $oneDayAgo = new \DateTimeImmutable()->modify('-24 hours');
                     foreach ($detailedPrices as $dp) {
                         $amountCents = (int) round($dp['amount'] * 100);
                         $currency = $dp['currency'];

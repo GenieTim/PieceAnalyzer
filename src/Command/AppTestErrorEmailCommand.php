@@ -26,11 +26,11 @@ class AppTestErrorEmailCommand extends Command
         protected readonly LoggerInterface $logger,
         protected readonly MailerInterface $mailer,
         protected readonly KernelInterface $kernel,
-        #[Autowire('%env(ADMIN_EMAIL)%')]
+        #[Autowire(env: 'ADMIN_EMAIL')]
         protected readonly string $adminEmail,
-        #[Autowire('%env(ERROR_EMAIL_FROM)%')]
+        #[Autowire(env: 'ERROR_EMAIL_FROM')]
         protected readonly string $fromEmail,
-        #[Autowire('%env(MAILER_DSN)%')]
+        #[Autowire(env: 'MAILER_DSN')]
         protected readonly string $mailerDsn,
     ) {
         parent::__construct();
@@ -95,7 +95,7 @@ class AppTestErrorEmailCommand extends Command
         if (!$logOnly) {
             $io->section('1. Testing Direct Email Delivery via Symfony Mailer');
             try {
-                $email = (new Email())
+                $email = new Email()
                     ->from($this->fromEmail)
                     ->to($this->adminEmail)
                     ->subject('[Piece Analyzer Test] Error notification pipeline test')

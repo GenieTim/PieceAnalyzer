@@ -91,8 +91,10 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
         if (file_exists($filePath) && ($handle = fopen($filePath, 'r')) !== false) {
             $header = fgetcsv($handle, 0, ',', '"', '');
             if ($header !== false) {
+                $headerStr = array_map(static fn (?string $v): string => (string) $v, $header);
                 while (($data = fgetcsv($handle, 0, ',', '"', '')) !== false) {
-                    $rows[] = count($data) === count($header) ? array_combine($header, $data) : $data;
+                    $dataStr = array_map(static fn (?string $v): string => (string) $v, $data);
+                    $rows[] = count($dataStr) === count($headerStr) ? array_combine($headerStr, $dataStr) : $dataStr;
                 }
             }
             fclose($handle);
@@ -131,7 +133,7 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
                 if ($index < $start) {
                     continue;
                 }
-                $result = $callback($data);
+                $result = $callback(array_map(static fn (?string $v): string => (string) $v, $data));
                 if ($result === false) {
                     $this->logger->info('Result false. Exiting loop.');
                     break;
@@ -164,7 +166,7 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
             return [];
         }
 
-        $valueMap = array_flip(array_map('strval', $values));
+        $valueMap = array_flip(array_map(strval(...), $values));
 
         /** @var array<int, array<int, string>> */
         return $this->loopCsv($file, function (array $data) use ($property, $valueMap): ?array {
@@ -199,9 +201,7 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
      */
     public function loadItemLocally(string $set_no): Item|array|false
     {
-        if ($this->known_numbers === null) {
-            $this->known_numbers = [];
-        }
+        $this->known_numbers ??= [];
         if (isset($this->known_numbers[$set_no])) {
             $sets = $this->known_numbers[$set_no];
             $this->logger->info('Got item locally', ['no' => $set_no, 'count' => count($sets)]);
@@ -385,7 +385,6 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
 
         try {
             $url = 'https://www.brickset.com/api/?set=' . urlencode($no) . '&get=rrp';
-            $content = '';
             if ($this->httpClient instanceof \Symfony\Contracts\HttpClient\HttpClientInterface) {
                 $response = $this->executeWithRateLimitRetry(
                     fn (): \Symfony\Contracts\HttpClient\ResponseInterface => $this->httpClient->request('GET', $url, ['timeout' => 5]),
@@ -438,7 +437,7 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
      * @param array<int|string, mixed> $item Row from inventory_parts.csv
      * @param array<int|string, mixed> $piece Row from parts.csv
      */
-    public static function getPieceFromAssoc($item, $piece): Piece
+    public static function getPieceFromAssoc(array $item, array $piece): Piece
     {
         $new_piece = new Piece();
         $new_piece->setName((string) ($piece[self::PART_NAME_KEY] ?? ''));
@@ -555,7 +554,7 @@ class CsvLegoLoaderService implements LegoLoaderServiceInterface, PriceLoaderSer
         fgetcsv($handle, 0, ',', '"', '');
         while (($row = fgetcsv($handle, 0, ',', '"', '')) !== false) {
             if (isset($row[self::PART_NUM_KEY])) {
-                $this->partsIndex[(string) $row[self::PART_NUM_KEY]] = $row;
+                $this->partsIndex[(string) $row[self::PART_NUM_KEY]] = array_map(static fn (?string $v): string => (string) $v, $row);
             }
         }
         fclose($handle);

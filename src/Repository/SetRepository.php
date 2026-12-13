@@ -131,22 +131,15 @@ class SetRepository extends ServiceEntityRepository
      */
     public function hasPieceCriteria(array $criteria): bool
     {
-        $part = isset($criteria['part']) && $criteria['part'] !== '' && $criteria['part'] !== null
+        $part = isset($criteria['part']) && $criteria['part'] !== ''
             ? trim((string) $criteria['part'])
-            : (isset($criteria['partNo']) && $criteria['partNo'] !== '' && $criteria['partNo'] !== null
+            : (isset($criteria['partNo']) && $criteria['partNo'] !== ''
                 ? trim((string) $criteria['partNo'])
                 : '');
         if ($part !== '') {
             return true;
         }
-
-        foreach (['color', 'category', 'type'] as $key) {
-            if (isset($criteria[$key]) && $criteria[$key] !== 0 && $criteria[$key] !== '0' && $criteria[$key] !== null && $criteria[$key] !== '') {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(['color', 'category', 'type'], fn(string $key): bool => isset($criteria[$key]) && $criteria[$key] !== 0 && $criteria[$key] !== '0' && $criteria[$key] !== '');
     }
 
     /**
@@ -165,6 +158,7 @@ class SetRepository extends ServiceEntityRepository
 
     /**
      * @param array<string, mixed> $criteria
+     * @return Query<int, Set>
      */
     public function getMostValuableByQuery(
         array $criteria = [],
@@ -180,11 +174,11 @@ class SetRepository extends ServiceEntityRepository
         $hasPieceCriteria = $this->hasPieceCriteria($criteria);
         $qb = $this->getMostValuableQueryBuilder($limit, $currentUser, $targetCurrency, $excludeUsed, $hasPieceCriteria);
 
-        $setFilter = isset($criteria['setId']) && $criteria['setId'] !== '' && $criteria['setId'] !== null
+        $setFilter = isset($criteria['setId']) && $criteria['setId'] !== ''
             ? trim((string) $criteria['setId'])
-            : (isset($criteria['set']) && $criteria['set'] !== '' && $criteria['set'] !== null
+            : (isset($criteria['set']) && $criteria['set'] !== ''
                 ? trim((string) $criteria['set'])
-                : (isset($criteria['setNo']) && $criteria['setNo'] !== '' && $criteria['setNo'] !== null
+                : (isset($criteria['setNo']) && $criteria['setNo'] !== ''
                     ? trim((string) $criteria['setNo'])
                     : ''));
 
@@ -246,13 +240,15 @@ class SetRepository extends ServiceEntityRepository
             ) {
                 continue;
             }
-            if ($value === 0 || $value === '0' || $value === null || $value === '') {
+            if (in_array($value, [0, '0', null, ''], true)) {
                 continue;
             }
             $qb->andWhere("p.$key = :$key");
             $qb->setParameter($key, $value);
         }
-        return $qb->getQuery();
+        /** @var Query<int, Set> $query */
+        $query = $qb->getQuery();
+        return $query;
     }
 
     /**

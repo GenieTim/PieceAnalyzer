@@ -45,7 +45,6 @@ class BrickPickerPriceLoaderService implements PriceLoaderServiceInterface
         $src = "https://www.brickpicker.com/bpms/set.cfm?set=" . urlencode($set_no);
 
         try {
-            $html = '';
             if ($this->httpClient instanceof HttpClientInterface) {
                 $response = $this->executeWithRateLimitRetry(
                     fn (): \Symfony\Contracts\HttpClient\ResponseInterface => $this->httpClient->request('GET', $src, [

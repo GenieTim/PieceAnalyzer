@@ -16,14 +16,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 class PriceReportController extends AbstractController
 {
     public const int MAX_BATCH_SIZE = 1000;
 
-    public function __construct(private readonly RateLimiterFactory $priceReportLimiter)
+    public function __construct(private readonly RateLimiterFactoryInterface $priceReportLimiter)
     {
     }
 

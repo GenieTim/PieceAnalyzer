@@ -16,13 +16,13 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\RateLimiter\RateLimiterFactory;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class RegistrationController extends AbstractController
 {
-    public function __construct(private readonly RateLimiterFactory $registrationLimiter)
+    public function __construct(private readonly RateLimiterFactoryInterface $registrationLimiter)
     {
     }
 
@@ -84,7 +84,7 @@ class RegistrationController extends AbstractController
             $fromAddress = (string) ($_ENV['ADMIN_EMAIL'] ?? 'noreply@piece-analyzer.local');
 
             try {
-                $emailMessage = (new TemplatedEmail())
+                $emailMessage = new TemplatedEmail()
                     ->from(new Address($fromAddress, 'Piece Analyzer'))
                     ->to($user->getEmail())
                     ->subject('Please Confirm Your Email Address — Piece Analyzer')
@@ -169,7 +169,7 @@ class RegistrationController extends AbstractController
                 $fromAddress = (string) ($_ENV['ADMIN_EMAIL'] ?? 'noreply@piece-analyzer.local');
 
                 try {
-                    $emailMessage = (new TemplatedEmail())
+                    $emailMessage = new TemplatedEmail()
                         ->from(new Address($fromAddress, 'Piece Analyzer'))
                         ->to($user->getEmail())
                         ->subject('Confirm Your Email Address — Piece Analyzer')

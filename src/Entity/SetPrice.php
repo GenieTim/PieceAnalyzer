@@ -38,13 +38,13 @@ class SetPrice
     private PriceVerificationStatus $status = PriceVerificationStatus::VERIFIED;
 
     #[ORM\Column(type: Types::STRING, length: 3)]
-    private string $currency = 'CHF';
+    private string $currency;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $url = null;
 
     #[ORM\Column(name: 'item_condition', type: Types::STRING, length: 32, nullable: true)]
-    private ?string $itemCondition = null;
+    private ?string $itemCondition;
 
     public function __construct(
         #[ORM\ManyToOne(targetEntity: Set::class, inversedBy: 'prices')]
@@ -184,7 +184,6 @@ class SetPrice
     public function getMoney(): Money
     {
         $curr = $this->currency !== '' ? $this->currency : 'CHF';
-        assert($curr !== '');
 
         return new Money($this->amount, new Currency($curr));
     }

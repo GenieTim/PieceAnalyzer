@@ -92,7 +92,7 @@ class UserPreferencesService
 
         $user = $this->security->getUser();
         if ($user instanceof User) {
-            $user->setPreferredRetailers($retailers);
+            $user->setPreferredRetailers(array_values($retailers));
             $this->em->persist($user);
             $this->em->flush();
         }

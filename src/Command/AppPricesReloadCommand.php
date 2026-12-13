@@ -177,7 +177,7 @@ class AppPricesReloadCommand extends Command
 
                 $sourceOpt = (string) $input->getOption('source');
                 if ($this->sourceRegistry instanceof \App\Service\PriceSourceRegistry && ($sourceOpt === 'all' || str_contains($sourceOpt, 'scraper'))) {
-                    $sources = array_map('trim', explode(',', $sourceOpt));
+                    $sources = array_map(trim(...), explode(',', $sourceOpt));
                     $retailerOpt = (string) $input->getOption('retailer');
                     $retailers = null;
                     if ($retailerOpt !== 'all') {
@@ -204,7 +204,7 @@ class AppPricesReloadCommand extends Command
                     try {
                         $detailedPrices = $this->loader->loadDetailedPricesForSet($setNo);
                         if ($detailedPrices !== []) {
-                            $oneDayAgo = (new \DateTimeImmutable())->modify('-24 hours');
+                            $oneDayAgo = new \DateTimeImmutable()->modify('-24 hours');
                             foreach ($detailedPrices as $dp) {
                                 $amountCents = (int) round($dp['amount'] * 100);
                                 $currCode = $dp['currency'];

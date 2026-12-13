@@ -132,7 +132,6 @@ class ExchangeRateService
         $rate = $this->getRate($fromCode, $toCode);
         $convertedMinor = (int) round(((float) $money->getAmount()) * $rate);
 
-        assert($toCode !== '');
         return new Money($convertedMinor, new Currency($toCode));
     }
 }

@@ -150,10 +150,6 @@ class AppDataSyncCommand extends Command
             $io->section('[3/3] Purging duplicates');
             $phaseStart = microtime(true);
             $purgeCommand = $this->getApplication()?->find('app:data:remove-duplicates');
-            if (!$purgeCommand instanceof \Symfony\Component\Console\Command\Command) {
-                $io->error('Command app:data:remove-duplicates not found');
-                return Command::FAILURE;
-            }
 
             $purgeInput = new ArrayInput([]);
             $purgeExit = $purgeCommand->run($purgeInput, $output);

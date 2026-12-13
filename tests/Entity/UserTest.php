@@ -39,11 +39,11 @@ class UserTest extends TestCase
         $this->assertFalse($user->isApiTokenExpired());
 
         // Not expired when future
-        $user->setApiTokenExpiresAt((new \DateTimeImmutable())->modify('+30 days'));
+        $user->setApiTokenExpiresAt(new \DateTimeImmutable()->modify('+30 days'));
         $this->assertFalse($user->isApiTokenExpired());
 
         // Expired when in the past
-        $user->setApiTokenExpiresAt((new \DateTimeImmutable())->modify('-1 hour'));
+        $user->setApiTokenExpiresAt(new \DateTimeImmutable()->modify('-1 hour'));
         $this->assertTrue($user->isApiTokenExpired());
 
         // Regenerate token resets token and expiration
@@ -119,7 +119,7 @@ class UserTest extends TestCase
 
 
         // Expired token
-        $user->setEmailVerificationTokenExpiresAt((new \DateTimeImmutable())->modify('-10 minutes'));
+        $user->setEmailVerificationTokenExpiresAt(new \DateTimeImmutable()->modify('-10 minutes'));
         $this->assertTrue($user->isEmailVerificationTokenExpired());
 
         // Clear token upon verification

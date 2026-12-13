@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 class BookmarkletGenerator
 {
     public function __construct(
-        #[Autowire('%kernel.project_dir%')]
+        #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir
     ) {
     }
@@ -287,7 +287,7 @@ JS;
             } elseif ($c === '/' && $i + 1 < $len && $js[$i + 1] === '*') {
                 // Multi-line comment: strip until */
                 $i += 2;
-                while ($i + 1 < $len && !($js[$i] === '*' && $js[$i + 1] === '/')) {
+                while ($i + 1 < $len && ($js[$i] !== '*' || $js[$i + 1] !== '/')) {
                     $i++;
                 }
                 $i += 2;

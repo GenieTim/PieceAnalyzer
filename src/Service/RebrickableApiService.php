@@ -413,9 +413,7 @@ class RebrickableApiService implements LegoLoaderServiceInterface
      */
     public function loadItemLocally(string $set_no): Item|array|false
     {
-        if ($this->known_numbers === null) {
-            $this->known_numbers = [];
-        }
+        $this->known_numbers ??= [];
         if (isset($this->known_numbers[$set_no])) {
             $sets = $this->known_numbers[$set_no];
             $this->logger->info('Got item locally', ['no' => $set_no, 'count' => count($sets)]);

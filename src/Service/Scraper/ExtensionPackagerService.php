@@ -94,7 +94,7 @@ class ExtensionPackagerService
     public function getPackagePath(string $browser): ?string
     {
         $normalized = strtolower(trim($browser));
-        if ($normalized === 'firefox' || $normalized === 'gecko' || $normalized === 'ff') {
+        if (in_array($normalized, ['firefox', 'gecko', 'ff'], true)) {
             $target = $this->outputDir . '/piece-analyzer-firefox.zip';
         } else {
             $target = $this->outputDir . '/piece-analyzer-chrome.zip';
