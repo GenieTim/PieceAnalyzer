@@ -1,14 +1,14 @@
 {
     "devDependencies": {
-        "@babel/core": "^8.1.7",
+        "@babel/core": "^8.1.9",
         "@babel/preset-env": "^8.1.5",
         "@symfony/webpack-encore": "^7.2.1",
         "bootstrap": "^5.3.9",
         "jquery": "^4.1.0",
-        "playwright": "^1.66.0",
-        "sass": "^1.109.0",
-        "sass-loader": "^17.1.1",
-        "webpack": "^5.113.0",
+        "playwright": "^1.66.1",
+        "sass": "^2.2.0",
+        "sass-loader": "^17.2.0",
+        "webpack": "^5.114.1",
         "webpack-cli": "^7.3.3",
         "webpack-notifier": "^1.17.0"
     },

@@ -16,6 +16,6 @@ echo "▶ [2/3] Rector Dry-Run..."
 ./vendor/bin/rector process --dry-run
 
 echo "▶ [3/3] PHPUnit Tests..."
-./vendor/bin/phpunit --no-coverage
+php -d memory_limit=512M ./vendor/bin/phpunit --no-coverage
 
 echo "✅ All pre-commit quality checks passed successfully!"
