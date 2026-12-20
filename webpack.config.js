@@ -12,7 +12,7 @@ Encore
 
         // define the assets of the project
         .addEntry('app', './assets/js/main.js')
-        .addStyleEntry('css/global', './assets/css/global.scss')
+        .addStyleEntry('css/global', './assets/css/global.css')
         //
         .enableSingleRuntimeChunk()
 
